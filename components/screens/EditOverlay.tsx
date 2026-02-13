@@ -149,7 +149,7 @@ export default function EditOverlay({ show, onClose, currentAmount, currentType,
                                                                 {p.name}
                                                             </span>
                                                             {isHighestReturn && (
-                                                                <span className="text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded-md font-black bg-amber-50 text-amber-600 border border-amber-200 shadow-sm uppercase tracking-wider">
+                                                                <span className="text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded-md font-black uppercase tracking-wider border shadow-sm bg-emerald-50 text-emerald-600 border-emerald-200">
                                                                     최고 수익
                                                                 </span>
                                                             )}

@@ -208,7 +208,7 @@ export default function SelectionScreen({
                                                                 {product.name}
                                                             </span>
                                                             {isHighestReturn && (
-                                                                <span className="text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded-md font-black bg-emerald-50 text-emerald-600 border border-emerald-200 shadow-sm uppercase tracking-wider">
+                                                                <span className="text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded-md font-black uppercase tracking-wider border shadow-sm bg-emerald-50 text-emerald-600 border-emerald-200">
                                                                     최고 수익
                                                                 </span>
                                                             )}
@@ -256,7 +256,7 @@ export default function SelectionScreen({
                     {/* Footer */}
                     <div className="text-center pt-6 sm:pt-8 pb-4">
                         <p className="text-[10px] sm:text-[11px] text-primary/30 font-normal">
-                            © 2025 Soop Partners. All Rights Reserved.
+                            © 2026 SOOP PARTNERS. All Rights Reserved.
                         </p>
                     </div>
                 </div>

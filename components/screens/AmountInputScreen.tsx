@@ -113,7 +113,7 @@ export default function AmountInputScreen({
                 transition={{ delay: 0.8, duration: 1 }}
                 className="absolute bottom-6 sm:bottom-10 text-[10px] sm:text-[11px] text-primary/30 font-normal"
             >
-                © 2025 Soop Partners. All Rights Reserved.
+                © 2026 SOOP PARTNERS. All Rights Reserved.
             </motion.div>
         </div>
     );

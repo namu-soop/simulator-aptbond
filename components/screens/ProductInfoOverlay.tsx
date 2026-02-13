@@ -237,7 +237,7 @@ export default function ProductInfoOverlay({ show, onClose }: ProductInfoOverlay
                                         {calculationMode === 'amount' ? '운용 자산' : '목표 월 수익'}
                                     </p>
                                     <div className="relative group text-center px-2">
-                                        <div className="flex items-baseline justify-center gap-1">
+                                        <div className="relative flex items-baseline justify-center">
                                             <input
                                                 type="text"
                                                 value={inputValue}
@@ -245,7 +245,7 @@ export default function ProductInfoOverlay({ show, onClose }: ProductInfoOverlay
                                                 className="w-full bg-transparent border-none p-0 text-[28px] font-bold text-primary text-center focus:outline-none tabular-nums placeholder:text-primary/[0.05]"
                                                 placeholder="0"
                                             />
-                                            <span className="text-[14px] font-bold text-primary/20 shrink-0">원</span>
+                                            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[14px] font-bold text-primary/20">원</span>
                                         </div>
                                         <div className="h-0.5 w-1/3 mx-auto mt-0.5 bg-gradient-to-r from-transparent via-primary/5 to-transparent block" />
 
@@ -266,7 +266,7 @@ export default function ProductInfoOverlay({ show, onClose }: ProductInfoOverlay
                                         </div>
                                     </div>
 
-                                    {/* Presets - Row Style (4 columns) */}
+                                    {/* Presets */}
                                     <div className="flex gap-1.5 mt-4">
                                         {currentPresets.map(p => (
                                             <button
@@ -389,7 +389,7 @@ export default function ProductInfoOverlay({ show, onClose }: ProductInfoOverlay
                                                     return (
                                                         <div className="p-3 bg-primary/[0.02] rounded-xl border border-primary/[0.03] space-y-1">
                                                             <p className="text-[10px] text-primary/40 font-bold leading-none">
-                                                                • 수익률(<span className="underline underline-offset-2 decoration-primary/20">{bProd.rate}%</span>) 및 세무(<span className="underline underline-offset-2 decoration-primary/20">{bType.taxDisplay}</span>) 정보 반영
+                                                                • 수익률(<span className="underline underline-offset-2 decoration-primary/20">{bProd.rate}%</span>) 및 세무(<span className="underline underline-offset-2 decoration-primary/20">{bType.taxDisplay}</span>) 반영
                                                             </p>
                                                             <p className="text-[11px] text-primary/60 font-bold">
                                                                 • 실질 세후 수익률: <span className={`transition-colors duration-500 ${calculationMode === 'target' ? 'text-[#7D6855]' : 'text-primary'}`}>{atRate.toFixed(2)}%</span>
@@ -491,15 +491,15 @@ export default function ProductInfoOverlay({ show, onClose }: ProductInfoOverlay
 
                                 {/* Mobile Amount Input */}
                                 <div className="bg-white/60 rounded-2xl p-4 mb-3 border border-primary/5">
-                                    <div className="flex items-baseline justify-center gap-1">
+                                    <div className="relative flex items-baseline justify-center">
                                         <input
                                             type="text"
                                             value={inputValue}
                                             onChange={handleInput}
-                                            className="w-full bg-transparent border-none p-0 text-[22px] font-bold text-primary text-center focus:outline-none tabular-nums placeholder:text-primary/[0.05]"
-                                            placeholder="0"
+                                            className="w-full bg-transparent border-none p-0 text-[22px] font-bold text-primary text-center focus:outline-none tabular-nums placeholder:text-primary/20 placeholder:text-[16px] placeholder:font-bold"
+                                            placeholder="직접 입력"
                                         />
-                                        <span className="text-[12px] font-bold text-primary/20 shrink-0">원</span>
+                                        <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[12px] font-bold text-primary/20">원</span>
                                     </div>
                                     {selectedAmount > 0 && (
                                         <p className={`text-[11px] font-bold tracking-tighter text-center mt-1 ${calculationMode === 'amount' ? 'text-primary/60' : 'text-[#7D6855]'}`}>
@@ -609,7 +609,7 @@ export default function ProductInfoOverlay({ show, onClose }: ProductInfoOverlay
                                                     const atRate = bProd.rateNum * (1 - bType.tax) * 100;
                                                     return (
                                                         <p className="text-[9px] text-primary/40 font-bold mt-1.5">
-                                                            세후 수익률: {atRate.toFixed(2)}%
+                                                            세후 수익률: {atRate.toFixed(2)}% ({bType.taxDisplay}{bType.tax > 0 ? ' 반영' : ''})
                                                         </p>
                                                     );
                                                 })()}
@@ -641,7 +641,7 @@ export default function ProductInfoOverlay({ show, onClose }: ProductInfoOverlay
                                                     </div>
                                                 </div>
                                                 <p className="text-[9px] text-primary/40 font-bold mt-1.5">
-                                                    세후 이자율: {(depositRate * (1 - 0.154)).toFixed(2)}% (15.4% 세금 반영)
+                                                    세후 이자율: {(depositRate * (1 - 0.154)).toFixed(2)}% (세금 15.4% 반영)
                                                 </p>
                                             </div>
                                         </div>
@@ -712,16 +712,15 @@ export default function ProductInfoOverlay({ show, onClose }: ProductInfoOverlay
                             {/* Footer */}
                             <div className="text-center py-8 sm:py-12 mt-4 sm:mt-8 opacity-40 hover:opacity-100 transition-opacity duration-500">
                                 <p className="text-[10px] sm:text-[11px] text-primary/70 font-normal">
-                                    © 2025 Soop Partners. All Rights Reserved.
+                                    © 2026 SOOP PARTNERS. All Rights Reserved.
                                 </p>
                             </div>
                         </div>
                     </div>
 
-                </motion.div >
-            )
-            }
-        </AnimatePresence >
+                </motion.div>
+            )}
+        </AnimatePresence>
 
         {/* Amount Input Modal - Outside motion.div for proper fixed positioning */}
         <AmountInputModal

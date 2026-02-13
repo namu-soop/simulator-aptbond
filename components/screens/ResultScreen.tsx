@@ -27,12 +27,12 @@ export default function ResultScreen({
     // Labor value calculations
     const hoursEquivalent = Math.round(resultData.annual / MIN_WAGE);
     const monthsEquivalent = (resultData.annual / MONTHLY_MIN_WAGE).toFixed(1);
-    const showMonths = parseFloat(monthsEquivalent) >= 1;
+    const showMonths = parseFloat(monthsEquivalent) >= 10;
 
     // Better Counter Component with smooth transitions and sync delay
     const Counter = ({ to, delay = 0 }: { to: number; delay?: number }) => {
         const nodeRef = React.useRef<HTMLSpanElement>(null);
-        const prevToRef = React.useRef<number>(0);
+        const prevToRef = React.useRef<number>(to);
 
         useEffect(() => {
             const node = nodeRef.current;
@@ -40,7 +40,7 @@ export default function ResultScreen({
 
             const fromValue = isUpdateMode ? prevToRef.current : 0;
             const animationDelay = isUpdateMode ? 0 : delay;
-            const animationDuration = isUpdateMode ? 1 : 2;
+            const animationDuration = isUpdateMode ? 0.8 : 2;
 
             // Start animation
             const controls = animate(fromValue, to, {
@@ -54,7 +54,7 @@ export default function ResultScreen({
 
             prevToRef.current = to;
             return () => controls.stop();
-        }, [to, delay]);
+        }, [to, delay, isUpdateMode]);
 
         return <span ref={nodeRef} className="tabular-nums" />;
     };
@@ -150,10 +150,15 @@ export default function ResultScreen({
                                         <polyline points="12 6 12 12 16 14" />
                                     </svg>
                                     <p className="text-[12px] sm:text-[14px] text-primary font-bold tracking-tight text-center">
-                                        연간 <span className="underline decoration-primary/20 underline-offset-4">{hoursEquivalent.toLocaleString()}시간</span>의 노동 가치
-                                        {showMonths && <span className="mx-1 sm:mx-1.5 text-primary/30">|</span>}
-                                        {showMonths && <span><span className="underline decoration-primary/20 underline-offset-4">{monthsEquivalent}개월분</span>의 월급을</span>}
-                                        {" "}창출합니다
+                                        {showMonths ? (
+                                            <>
+                                                연간 <span className="underline decoration-primary/20 underline-offset-4">{hoursEquivalent.toLocaleString()}시간</span>의 노동 가치<span className="hidden sm:inline text-primary/30"> |</span>
+                                                <br className="sm:hidden" />
+                                                <span className="hidden sm:inline"> </span><span className="underline decoration-primary/20 underline-offset-4">{monthsEquivalent}개월분</span>의 월급을 창출합니다.
+                                            </>
+                                        ) : (
+                                            <span>연간 <span className="underline decoration-primary/20 underline-offset-4">{hoursEquivalent.toLocaleString()}시간</span>의 노동 가치를 창출합니다.</span>
+                                        )}
                                     </p>
                                 </div>
                                 <p className="text-[9px] sm:text-[10px] text-primary/40 font-normal mt-1 text-center">
@@ -191,11 +196,16 @@ export default function ResultScreen({
 
                                 {/* 2. Investment Bar */}
                                 <div>
-                                    <div className="flex flex-col sm:flex-row sm:justify-between text-[12px] sm:text-[14px] md:text-[15px] mb-2 sm:mb-[9px] gap-0.5 sm:gap-0">
-                                        <div className="flex items-center gap-2">
-                                            <span className="font-black text-primary">SOOP {product.name} ({(product.rateNum * 100).toFixed(1)}%)</span>
-                                        </div>
-                                        <span className="text-primary font-black tabular-nums">{investmentAnnual.toLocaleString('ko-KR')}원</span>
+                                    <div className="flex flex-row justify-between items-baseline text-[12px] sm:text-[14px] md:text-[15px] mb-2 sm:mb-[9px]">
+                                        <span className="font-black text-primary">
+                                            SOOP {product.name.includes('(') ? (
+                                                <>
+                                                    <span>{product.name.split(' (')[0]}</span>
+                                                    <span className="hidden sm:inline"> ({product.name.split(' (')[1]}</span>
+                                                </>
+                                            ) : product.name} ({(product.rateNum * 100).toFixed(1)}%)
+                                        </span>
+                                        <span className="text-primary font-black tabular-nums whitespace-nowrap ml-2">{investmentAnnual.toLocaleString('ko-KR')}원</span>
                                     </div>
                                     <div className="h-[36px] sm:h-[40px] md:h-[45px] bg-[#F5F5F5] rounded-lg relative overflow-hidden flex items-center px-3 sm:px-[18px]">
                                         <motion.div
@@ -256,7 +266,7 @@ export default function ResultScreen({
 
                     <div className="w-full text-center pt-6 sm:pt-9 text-primary/30">
                         <p className="text-[10px] sm:text-[11px] font-normal">
-                            © 2025 Soop Partners. All Rights Reserved.
+                            © 2026 SOOP PARTNERS. All Rights Reserved.
                         </p>
                     </div>
                 </motion.div>

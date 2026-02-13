@@ -190,7 +190,7 @@ theme: {
 
 ## 📄 라이선스
 
-Copyright © 2025 숲파트너스. All rights reserved.
+Copyright © 2026 SOOP PARTNERS. All rights reserved.
 
 ## 🤝 지원
 

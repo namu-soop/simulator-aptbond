@@ -242,7 +242,10 @@ export default function Home() {
         }, 300);
     }, [amount]);
 
-    const handleShowResult = useCallback(() => setShowResult(true), []);
+    const handleShowResult = useCallback(() => {
+        setIsUpdateMode(false);
+        setShowResult(true);
+    }, []);
 
     // Scroll listener for Logo
     useEffect(() => {

@@ -38,15 +38,14 @@ export default function AmountInputModal({ show, productName, onClose, onSubmit 
     return (
         <AnimatePresence>
             {show && (
-                <>
+                <div className="fixed inset-0 z-[9998] flex items-end sm:items-center justify-center">
                     {/* Backdrop */}
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 bg-[#001A1A]/70 backdrop-blur-md z-[9998]"
+                        className="absolute inset-0 bg-[#001A1A]/70 backdrop-blur-md"
                         onClick={onClose}
-                        style={{ position: 'fixed' }}
                     />
 
                     {/* Modal */}
@@ -54,7 +53,7 @@ export default function AmountInputModal({ show, productName, onClose, onSubmit 
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 20 }}
-                        className="fixed z-[9999] w-full sm:w-[90%] sm:max-w-[400px] bottom-0 sm:bottom-auto sm:top-1/2 left-0 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2"
+                        className="relative z-10 w-full sm:w-[90%] sm:max-w-[400px]"
                     >
                         <div className="bg-white rounded-t-[24px] sm:rounded-[32px] shadow-2xl p-6 sm:p-8">
                             <h3 className="text-[16px] sm:text-[18px] font-bold text-primary mb-1.5 sm:mb-2 text-center">
@@ -116,7 +115,7 @@ export default function AmountInputModal({ show, productName, onClose, onSubmit 
                             </div>
                         </div>
                     </motion.div>
-                </>
+                </div>
             )}
         </AnimatePresence>
     );
